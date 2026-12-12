@@ -4,6 +4,8 @@ package days
 
 import (
 	"github.com/u6f6o/adventofcode2026/days/day01"
+	"github.com/u6f6o/adventofcode2026/days/day02"
+	"github.com/u6f6o/adventofcode2026/days/day03"
 )
 
 // Solver solves one part of a puzzle for the given input.
@@ -12,4 +14,6 @@ type Solver func(input string) any
 // All maps each implemented day to its two parts.
 var All = map[int][2]Solver{
 	1: {day01.Part1, day01.Part2},
+	2: {day02.Part1, day02.Part2},
+	3: {day03.Part1, day03.Part2},
 }
