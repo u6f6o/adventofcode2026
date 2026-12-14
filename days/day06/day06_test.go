@@ -1,27 +1,18 @@
 package day06
 
 import (
-	"strings"
 	"testing"
 )
 
-func TestPart1(t *testing.T) {
-	tests := []struct {
-		name   string
-		manual string
-		want   int
-	}{
-		{"example 3x3", `
-7-8
+const example = `7-8
 6-9,8
 1-4,6
 5-7,6,2
 9-2,4
 3-1
-8-3`, 6},
-		// 5x5 grid, each connection listed only once, corner 77 has no line of its own
-		{"shuffled 5x5", `
-44-96,79
+8-3`
+
+const shuffled5x5 = `44-96,79
 22-34,52
 14-57
 95-21
@@ -44,17 +35,23 @@ func TestPart1(t *testing.T) {
 35-34
 70-57,96
 96-35,22
-12-44,78`, 44},
+12-44,78`
+
+func TestPart1(t *testing.T) {
+	tests := []struct {
+		name   string
+		manual string
+		want   int
+	}{
+		{"example 3x3", example, 6},
+		// 5x5 grid, each connection listed only once, corner 77 has no line of its own
+		{"shuffled 5x5", shuffled5x5, 44},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := Part1(strings.TrimPrefix(tt.manual, "\n")); got != tt.want {
+			if got := Part1(tt.manual); got != tt.want {
 				t.Errorf("Part1() = %v, want %v", got, tt.want)
 			}
 		})
 	}
-}
-
-func TestPart2(t *testing.T) {
-	t.Skip("part 2 not unlocked yet")
 }
