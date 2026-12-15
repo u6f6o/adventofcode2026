@@ -9,6 +9,7 @@ import (
 	"github.com/u6f6o/adventofcode2026/days/day04"
 	"github.com/u6f6o/adventofcode2026/days/day05"
 	"github.com/u6f6o/adventofcode2026/days/day06"
+	"github.com/u6f6o/adventofcode2026/days/day07"
 )
 
 // Solver solves one part of a puzzle for the given input.
@@ -22,4 +23,5 @@ var All = map[int][2]Solver{
 	4: {day04.Part1, day04.Part2},
 	5: {day05.Part1, day05.Part2},
 	6: {day06.Part1, day06.Part2},
+	7: {day07.Part1, day07.Part2},
 }
